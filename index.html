@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ხელფასის კალკულატორი (საქართველო) / Salary Calculator (Georgia)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="header">
+  <h1 id="titleKa">🧮 ხელფასის კალკულატორი - საქართველო</h1>
+  <h2 id="titleEn">Salary Calculator - Georgia</h2>
+  <p id="subtitle">გამოთვალე ხელფასი და გადასახადები საქართველოში</p>
+</header>
+
+<main class="container">
+
+  <section class="calculator-card">
+
+    <div class="input-row">
+      <label id="langLabel">ენა / Language:</label>
+      <select id="language">
+        <option value="ka">ქართული</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <div class="input-row">
+      <label id="pensionLabel">საპენსიო სქემაში მონაწილეობა:</label>
+      <select id="pensionEnabled">
+        <option value="yes" data-ka="კი" data-en="Yes">კი</option>
+        <option value="no" data-ka="არა" data-en="No">არა</option>
+      </select>
+    </div>
+
+    <div class="toggle">
+      <label>
+        <input type="radio" name="mode" value="gross" checked />
+        <span id="grossLabel">დარიცხული ხელფასიდან</span>
+      </label>
+      <label>
+        <input type="radio" name="mode" value="net" />
+        <span id="netLabel">ხელზე ასაღები ხელფასიდან</span>
+      </label>
+    </div>
+
+    <!-- Amount + Currency -->
+    <div class="input-row">
+      <label id="amountLabel">თანხა:</label>
+
+      <div class="amount-row">
+        <div class="input-group compact">
+          <input type="number" id="salaryInput" placeholder="შეიყვანე თანხა" />
+        </div>
+
+        <select id="currencySelect" class="currency-select" aria-label="Currency">
+          <option value="GEL">ლარი</option>
+          <option value="USD">დოლარი</option>
+          <option value="OTHER">სხვა ვალუტა</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Exchange rate -->
+    <div class="rate-card" id="rateCard">
+      <div class="rate-top">
+        <label class="rate-label" id="rateLabel">Exchange rate:</label>
+
+        <label class="auto-rate" id="autoRateWrap">
+          <input type="checkbox" id="autoRateEnabled" checked />
+          <span id="autoRateLabel">ავტომატური კურსი (NBG)</span>
+        </label>
+      </div>
+
+      <div class="rate-input-row">
+        <input type="text" id="exchangeRate" placeholder="1 USD = X GEL" readonly />
+      </div>
+
+      <p class="rate-hint" id="rateHint"></p>
+    </div>
+
+  </section>
+
+  <!-- Results -->
+  <section class="results">
+    <h2 id="resultTitle">შედეგი</h2>
+
+    <div class="result-row">
+      <span id="employeePensionLabel">დასაქმებულის საპენსიო შენატანი - 2%</span>
+      <strong id="employeePension">0 ლარი</strong>
+    </div>
+
+    <div class="result-row">
+      <span id="incomeTaxLabel">საშემოსავლო გადასახადი - 20%</span>
+      <strong id="incomeTax">0 ლარი</strong>
+    </div>
+
+    <div class="result-row total">
+      <span id="netSalaryLabel">ხელზე ასაღები ხელფასი</span>
+      <strong id="netSalary">0 ლარი</strong>
+    </div>
+
+    <div class="result-row">
+      <span id="grossSalaryLabel">დარიცხული ხელფასი</span>
+      <strong id="grossSalary">0 ლარი</strong>
+    </div>
+
+    <div class="result-row">
+      <span id="employerPensionLabel">დამსაქმებელის საპენსიო შენატანი - 2%</span>
+      <strong id="employerPension">0 ლარი</strong>
+    </div>
+
+    <div class="result-row">
+      <span id="totalCostLabel">ჯამური ხარჯი</span>
+      <strong id="totalCost">0 ლარი</strong>
+    </div>
+
+    <div class="separator">----------</div>
+
+    <div class="summary">
+      <div class="summary-row">
+        <span id="budgetTotalLabel">1) ბიუჯეტში გადასარიცხი ჯამური თანხა</span>
+        <span class="summary-amount" id="budgetTotal">0 ლარი</span>
+      </div>
+
+      <div class="summary-sub" id="budgetCodeText">
+        <span id="budgetCodeLabel">სახაზინო კოდი:</span>
+        <strong id="budgetCodeValue">101001000</strong>
+      </div>
+
+      <div class="summary-row">
+        <span id="pensionFundTotalLabel">2) საპენსიო ფონდში გადასარიცხი ჯამური თანხა</span>
+        <span class="summary-amount" id="pensionFundTotal">0 ლარი</span>
+      </div>
+
+      <div class="summary-sub">
+        <a id="pensionBankLink" href="https://www.pensions.ge/ka/for-participants/bank-accounts" target="_blank" rel="noopener">
+          საპენსიო ფონდის საბანკო ანგარიშები
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p id="footerText">© 2025 ხელფასის კალკულატორი • უფასო ვერსია</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
